@@ -129,7 +129,7 @@ export async function AnthropicAuthPlugin({ client }) {
                   },
                   body: {
                     type: "oauth",
-                    refresh: json.refresh_token,
+                    refresh: json.refresh_token ?? auth.refresh,
                     access: json.access_token,
                     expires: Date.now() + json.expires_in * 1000,
                   },
